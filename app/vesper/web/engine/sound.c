@@ -628,7 +628,7 @@ FM1_DSP_CODE void groove_arp_render(unsigned tempo)
         }
         if (arpeggio[t].phase >= period / 4U * (arpeggio[t].gate + 1U) && arpeggio[t].note != 255)
             groove_note(t, arpeggio[t].note, 0, 2);
-        arpeggio[t].phase += tempo * 24U * FM1_BLOCK_FRAMES;
+        arpeggio[t].phase += tempo * 24U * VESPER_TEMPO_FRAMES;
     }
 }
 FM1_DSP_CODE void groove_arp_clock(void)

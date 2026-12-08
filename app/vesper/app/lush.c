@@ -304,7 +304,11 @@ __attribute__((minsize)) void lush_effects(const uint8_t fx[4], unsigned delay_t
 {
     lush_tables_build();
     if (tempo >= 30 && tempo <= 300)
+#if VESPER_TRUE_RATE
+        beat_inc = (uint32_t)((((uint64_t)tempo << 32) * 2499ULL) / (60ULL * 44100ULL * 16ULL * 2500ULL));
+#else
         beat_inc = (uint32_t)(((uint64_t)tempo << 32) / (60ULL * 44100ULL * 16ULL));
+#endif
     if (tempo >= 30 && tempo <= 300) grain_32nd = (int32_t)(165375U / tempo); /* 22050 * 60 / (tempo * 8) */
     fx_shimmer = (int32_t)(shimmer > 127 ? 127 : shimmer) * 180;   /* 0 .. 0.70: band-limited, so it can bloom */
     fx_decay = 15000 + (int32_t)fx[0] * 121;   /* 0.46 .. 0.93 */

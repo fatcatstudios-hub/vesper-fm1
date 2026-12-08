@@ -374,8 +374,17 @@ FM1_DSP_CODE void groove_sequence_clock(void)
     }
     clock_publish();
 }
+#if VESPER_TRUE_RATE
+unsigned vesper_tempo_frames = FM1_BLOCK_FRAMES;
+static unsigned true_rate_acc;
+#endif
 FM1_DSP_CODE void groove_sequence_render(void)
 {
+#if VESPER_TRUE_RATE
+    true_rate_acc += FM1_BLOCK_FRAMES;
+    if (true_rate_acc >= 2500U) { true_rate_acc -= 2500U; vesper_tempo_frames = FM1_BLOCK_FRAMES - 1U; }
+    else vesper_tempo_frames = FM1_BLOCK_FRAMES;
+#endif
     groove_midi_clock(0, tempo);
     struct clock_state *c = &sequence_clock;
     if (clock_mode == GROOVE_CLOCK_MIDI) {
@@ -403,7 +412,7 @@ FM1_DSP_CODE void groove_sequence_render(void)
     for (unsigned i = 0; i < GROOVE_TRACKS; ++i)
         if (c->gate[i] && !c->tied[i] && c->phase >= c->gate[i])
             release_track(c, i);
-    c->phase += tempo * 4U * FM1_BLOCK_FRAMES;
+    c->phase += tempo * 4U * VESPER_TEMPO_FRAMES;
 }
 FM1_DSP_CODE void groove_sequence_click(int32_t *out, unsigned frames)
 {

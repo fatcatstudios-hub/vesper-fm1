@@ -1,5 +1,10 @@
 # VESPER changelog
 
+## 2.0.3 (2026-12-08)
+- Keeps time with your DAW. The FM-1's audio clock runs at 44,117.6 Hz, not 44,100, and VESPER counted tempo as if it were 44,100, so everything ran 0.04% fast. That is about 24 ms a minute, enough to drift audibly off a DAW's grid after a minute or two. The sequencer, arpeggiator, MIDI clock out and tempo-synced FX now count the real rate, so 120 BPM is 120 BPM.
+- Synced to an external MIDI clock, VESPER already followed it and is unchanged.
+- Identity `FM-1_8837203`.
+
 ## 2.0.2 (2026-11-09)
 - Works fully on the newer FM-1s. Units sold since autumn 2026 have a different flash chip (a UC25HQ80 instead of the Puya P25Q80). On those units 2.0.1 played but could not save, and could not install another firmware over itself. 2.0.2 recognises both chips (fm1-base PR #35's check; nothing else of the base changed).
 - Identity `FM-1_8837202`.

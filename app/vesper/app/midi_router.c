@@ -162,7 +162,7 @@ FM1_AUDIO_CODE void groove_midi_clock(unsigned owner, unsigned tempo)
         clock_first = 0;
         enqueue(0, 0, config.flags & 7U, 0xf8, 0, 0);
     }
-    clock_phase += tempo * 24U * FM1_BLOCK_FRAMES;
+    clock_phase += tempo * 24U * VESPER_TEMPO_FRAMES;
 }
 static unsigned owner_channel(unsigned owner) { return owner < 16 ? channel(owner & 7U) : owner - 16; }
 static int held_elsewhere(const struct output *o, unsigned owner, unsigned ch, unsigned note)
